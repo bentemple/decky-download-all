@@ -2,7 +2,7 @@
 
 This is a simple decky plugin to add the download all functionality for starting all updates / downloads at once.
 
-Currently it doesn't support injecting the button anywhere in the UI, but you can access the plugin from the decky menu and easily queue all downloads from there.
+You can queue downloads from the decky menu, or press **Y** on Steam's Downloads page. The Y button uses the currently selected download mode, and its footer hint ("Queue N Downloads") only appears when there is something to queue. If other Steam clients are connected, Steam's own Y action on that page ("Change device") moves to **X**.
 
 Supports 3 download modes:
 1. All - Start all downloads, his will include unscheduled downloads.
