@@ -106,6 +106,7 @@ let latestDownloads: DownloadItem[] = [];
 let apiFormat = DownloadAPIFormat.Legacy;
 const listeners = new Set<(d: DownloadItem[]) => void>();
 
+let lastSummary = "";
 const onDownloadItems = (...args: any[]) => {
   // SteamOS 3.8+ format: (bIsInitial: boolean, items: { remote_client_id: string, item_data: DownloadItem[] }[])
   // Old Steam format: (bIsInitial: boolean, items: DownloadItem[])
@@ -123,7 +124,12 @@ const onDownloadItems = (...args: any[]) => {
     items = arr as DownloadItem[];
   }
   const pending = items.filter((d) => !d.completed);
-  logger.info(`Downloads updated: ${items.length} total, ${pending.length} pending (${items.length - pending.length} completed)`);
+  // Steam fires this every few seconds, so only log when the counts change
+  const summary = `${items.length} total, ${pending.length} pending (${items.length - pending.length} completed)`;
+  if (summary !== lastSummary) {
+    lastSummary = summary;
+    logger.info(`Downloads updated: ${summary}`);
+  }
   latestDownloads = pending;
   listeners.forEach((l) => l(pending));
 };
