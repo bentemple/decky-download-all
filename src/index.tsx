@@ -149,8 +149,8 @@ const getItemsToQueue = (downloads: DownloadItem[], settings: Settings): Downloa
 // Queue items (smallest first) behind the existing queue. Returns the number queued.
 const queueDownloads = (downloads: DownloadItem[], settings: Settings, source: string): number => {
   const items = getItemsToQueue(downloads, settings);
-  logger.info(`Queue downloads (${source}): ${downloads.length} pending downloads, mode: ${settings.mode}`);
   if (items.length === 0) return 0;
+  logger.info(`Queue downloads (${source}): ${downloads.length} pending downloads, mode: ${settings.mode}`);
 
   // Sort smallest first
   items.sort((a, b) => getTotalBytes(a) - getTotalBytes(b));
